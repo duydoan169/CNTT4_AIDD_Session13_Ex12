@@ -1,0 +1,377 @@
+
+> test
+> node --test
+
+TAP version 13
+# Subtest: Booking API
+    # Subtest: creates a single booking and reflects it in bookings and room availability
+    ok 1 - creates a single booking and reflects it in bookings and room availability
+      ---
+      duration_ms: 36.081442
+      type: 'test'
+      ...
+    # Subtest: rejects invalid booking payloads with 400
+    ok 2 - rejects invalid booking payloads with 400
+      ---
+      duration_ms: 19.650913
+      type: 'test'
+      ...
+    # Subtest: rejects overlapping bookings in the same room but allows adjacent slots and other rooms
+    ok 3 - rejects overlapping bookings in the same room but allows adjacent slots and other rooms
+      ---
+      duration_ms: 69.705836
+      type: 'test'
+      ...
+    # Subtest: handles weekly recurring bookings, validation, and partial conflicts
+    ok 4 - handles weekly recurring bookings, validation, and partial conflicts
+      ---
+      duration_ms: 41.151156
+      type: 'test'
+      ...
+    # Subtest: cancels a booking by status and frees the slot for re-booking
+    ok 5 - cancels a booking by status and frees the slot for re-booking
+      ---
+      duration_ms: 61.23716
+      type: 'test'
+      ...
+    # Subtest: cancels following occurrences in a weekly series
+    ok 6 - cancels following occurrences in a weekly series
+      ---
+      duration_ms: 52.635774
+      type: 'test'
+      ...
+    # Subtest: returns 404 when cancelling a non-existent booking
+    ok 7 - returns 404 when cancelling a non-existent booking
+      ---
+      duration_ms: 6.554088
+      type: 'test'
+      ...
+    # Subtest: (1) allows cancelling a booking that starts in the future
+    ok 8 - (1) allows cancelling a booking that starts in the future
+      ---
+      duration_ms: 35.49051
+      type: 'test'
+      ...
+    # Subtest: (2) rejects cancelling a booking that has already started or passed with 409 and Vietnamese message, keeping status booked
+    ok 9 - (2) rejects cancelling a booking that has already started or passed with 409 and Vietnamese message, keeping status booked
+      ---
+      duration_ms: 30.810409
+      type: 'test'
+      ...
+    # Subtest: (3) cancelling following occurrences only cancels unstarted occurrences
+    ok 10 - (3) cancelling following occurrences only cancels unstarted occurrences
+      ---
+      duration_ms: 32.144135
+      type: 'test'
+      ...
+    # Subtest: returns 404 when rescheduling a non-existent booking
+    ok 11 - returns 404 when rescheduling a non-existent booking
+      ---
+      duration_ms: 3.480717
+      type: 'test'
+      ...
+    # Subtest: rejects invalid time ranges when rescheduling with 400
+    ok 12 - rejects invalid time ranges when rescheduling with 400
+      ---
+      duration_ms: 20.781534
+      type: 'test'
+      ...
+    # Subtest: rejects rescheduling a cancelled booking with 409 and keeps original times
+    ok 13 - rejects rescheduling a cancelled booking with 409 and keeps original times
+      ---
+      duration_ms: 31.899267
+      type: 'test'
+      ...
+    # Subtest: rejects rescheduling a past or ongoing booking with 409 and keeps original times
+    ok 14 - rejects rescheduling a past or ongoing booking with 409 and keeps original times
+      ---
+      duration_ms: 24.647177
+      type: 'test'
+      ...
+    1..14
+ok 1 - Booking API
+  ---
+  duration_ms: 625.848722
+  type: 'suite'
+  ...
+# Subtest: date helpers
+    # Subtest: formatDateVN converts YYYY-MM-DD to DD/MM/YYYY
+    ok 1 - formatDateVN converts YYYY-MM-DD to DD/MM/YYYY
+      ---
+      duration_ms: 0.648526
+      type: 'test'
+      ...
+    # Subtest: formatDateVN handles empty or non-ISO values gracefully
+    ok 2 - formatDateVN handles empty or non-ISO values gracefully
+      ---
+      duration_ms: 0.094543
+      type: 'test'
+      ...
+    # Subtest: addDaysISO adds days across month and year boundaries
+    ok 3 - addDaysISO adds days across month and year boundaries
+      ---
+      duration_ms: 1.60468
+      type: 'test'
+      ...
+    # Subtest: generateWeeklyDates returns weekly ISO dates for the given week count
+    ok 4 - generateWeeklyDates returns weekly ISO dates for the given week count
+      ---
+      duration_ms: 1.082193
+      type: 'test'
+      ...
+    # Subtest: isBookingNotStarted checks future date and same-day start time
+    ok 5 - isBookingNotStarted checks future date and same-day start time
+      ---
+      duration_ms: 0.157572
+      type: 'test'
+      ...
+    # Subtest: isValidTimeRange validates HH:MM format and endTime > startTime
+    ok 6 - isValidTimeRange validates HH:MM format and endTime > startTime
+      ---
+      duration_ms: 0.192687
+      type: 'test'
+      ...
+    # Subtest: reads the current time as Vietnam time on any machine
+    ok 7 - reads the current time as Vietnam time on any machine
+      ---
+      duration_ms: 0.165561
+      type: 'test'
+      ...
+    1..7
+ok 2 - date helpers
+  ---
+  duration_ms: 4.859601
+  type: 'suite'
+  ...
+# Subtest: Booking API behavior kept by the refactor
+    # Subtest: sorts bookings of one owner by start time within a day
+    not ok 1 - sorts bookings of one owner by start time within a day
+      ---
+      duration_ms: 249.121132
+      type: 'test'
+      location: '/sessions/rcw-01qvvefwwdezxxwk2jky1l6h/work/review/sau/tests/refactor.api.test.js:20:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   '14:00',
+            '08:00',
+        -   '14:00'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: '08:00'
+        1: '14:00'
+      actual:
+        0: '14:00'
+        1: '08:00'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///sessions/rcw-01qvvefwwdezxxwk2jky1l6h/work/review/sau/tests/refactor.api.test.js:24:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: stores owner and title exactly as sent
+    not ok 2 - stores owner and title exactly as sent
+      ---
+      duration_ms: 258.529614
+      type: 'test'
+      location: '/sessions/rcw-01qvvefwwdezxxwk2jky1l6h/work/review/sau/tests/refactor.api.test.js:27:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        'Nam' !== ' Nam '
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: ' Nam '
+      actual: 'Nam'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///sessions/rcw-01qvvefwwdezxxwk2jky1l6h/work/review/sau/tests/refactor.api.test.js:30:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: accepts POST as well as PATCH to cancel
+    not ok 3 - accepts POST as well as PATCH to cancel
+      ---
+      duration_ms: 171.464626
+      type: 'test'
+      location: '/sessions/rcw-01qvvefwwdezxxwk2jky1l6h/work/review/sau/tests/refactor.api.test.js:34:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          {
+            body: {
+        +     error: 'Không tìm thấy'
+        -     cancelledIds: [
+        -       1
+        -     ],
+        -     id: 1,
+        -     ok: true,
+        -     status: 'cancelled'
+            },
+        +   status: 404
+        -   status: 200
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        status: 200
+        body:
+          ok: true
+          id: 1
+          status: 'cancelled'
+          cancelledIds:
+            0: 1
+      actual:
+        status: 404
+        body:
+          error: 'Không tìm thấy'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///sessions/rcw-01qvvefwwdezxxwk2jky1l6h/work/review/sau/tests/refactor.api.test.js:36:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: answers 200 with no cancelled ids when cancelling twice
+    not ok 4 - answers 200 with no cancelled ids when cancelling twice
+      ---
+      duration_ms: 176.905783
+      type: 'test'
+      location: '/sessions/rcw-01qvvefwwdezxxwk2jky1l6h/work/review/sau/tests/refactor.api.test.js:40:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          {
+            body: {
+        +     error: 'Lịch này đã được hủy'
+        -     cancelledIds: [],
+        -     id: 1,
+        -     ok: true,
+        -     status: 'cancelled'
+            },
+        +   status: 409
+        -   status: 200
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        status: 200
+        body:
+          ok: true
+          id: 1
+          status: 'cancelled'
+          cancelledIds:
+      actual:
+        status: 409
+        body:
+          error: 'Lịch này đã được hủy'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///sessions/rcw-01qvvefwwdezxxwk2jky1l6h/work/review/sau/tests/refactor.api.test.js:43:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: cancels the following occurrences from one that is already cancelled
+    not ok 5 - cancels the following occurrences from one that is already cancelled
+      ---
+      duration_ms: 142.34116
+      type: 'test'
+      location: '/sessions/rcw-01qvvefwwdezxxwk2jky1l6h/work/review/sau/tests/refactor.api.test.js:46:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        409 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 409
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///sessions/rcw-01qvvefwwdezxxwk2jky1l6h/work/review/sau/tests/refactor.api.test.js:51:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..5
+not ok 3 - Booking API behavior kept by the refactor
+  ---
+  duration_ms: 1000.56515
+  type: 'suite'
+  location: '/sessions/rcw-01qvvefwwdezxxwk2jky1l6h/work/review/sau/tests/refactor.api.test.js:8:1'
+  failureType: 'subtestsFailed'
+  error: '5 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: Booking API safety
+    # Subtest: answers 400 and stays alive on broken JSON
+    ok 1 - answers 400 and stays alive on broken JSON
+      ---
+      duration_ms: 22.189908
+      type: 'test'
+      ...
+    # Subtest: rejects a title made of spaces only
+    ok 2 - rejects a title made of spaces only
+      ---
+      duration_ms: 6.727538
+      type: 'test'
+      ...
+    # Subtest: rejects a date that does not exist
+    ok 3 - rejects a date that does not exist
+      ---
+      duration_ms: 5.927937
+      type: 'test'
+      ...
+    # Subtest: rejects a room that does not exist
+    ok 4 - rejects a room that does not exist
+      ---
+      duration_ms: 7.248017
+      type: 'test'
+      ...
+    # Subtest: moves a booking to a free time
+    ok 5 - moves a booking to a free time
+      ---
+      duration_ms: 40.293264
+      type: 'test'
+      ...
+    # Subtest: refuses to move a booking onto another one
+    ok 6 - refuses to move a booking onto another one
+      ---
+      duration_ms: 41.631001
+      type: 'test'
+      ...
+    1..6
+ok 4 - Booking API safety
+  ---
+  duration_ms: 390.931691
+  type: 'suite'
+  ...
+1..4
+# tests 32
+# suites 4
+# pass 27
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1073.458208

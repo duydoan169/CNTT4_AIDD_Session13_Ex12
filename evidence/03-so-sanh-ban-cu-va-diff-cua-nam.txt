@@ -1,0 +1,31 @@
+1. Lọc theo owner: thứ tự giờ trong ngày
+  Trước: {"status":200,"gio":["08:00","14:00"]}
+  Sau:   {"status":200,"gio":["14:00","08:00"]}
+  => KHÁC
+
+2. Tạo lịch đơn có khoảng trắng đầu/cuối
+  Trước: {"status":201,"owner":" Nam ","title":"  Họp  "}
+  Sau:   {"status":201,"owner":"Nam","title":"Họp"}
+  => KHÁC
+
+3. Hủy bằng POST
+  Trước: {"status":200,"body":{"ok":true,"id":1,"status":"cancelled","cancelledIds":[1]},"trongCSDL":"cancelled"}
+  Sau:   {"status":404,"body":{"error":"Không tìm thấy"},"trongCSDL":"booked"}
+  => KHÁC
+
+4a. Hủy lần hai một lịch đã hủy
+  Trước: {"status":200,"body":{"ok":true,"id":1,"status":"cancelled","cancelledIds":[]}}
+  Sau:   {"status":409,"body":{"error":"Lịch này đã được hủy"}}
+  => KHÁC
+
+4b. Hủy "following" từ buổi đã hủy
+  Trước: {"status":200,"body":{"ok":true,"id":4,"status":"cancelled","cancelledIds":[5,6]},"trongCSDL":["cancelled","cancelled","cancelled"]}
+  Sau:   {"status":409,"body":{"error":"Lịch này đã được hủy"},"trongCSDL":["cancelled","booked","booked"]}
+  => KHÁC
+
+4c. Hủy lịch đã hủy và đã qua giờ (sửa thẳng CSDL tạm)
+  Trước: {"status":409,"body":{"error":"Không thể hủy lịch đã bắt đầu hoặc đã qua"}}
+  Sau:   {"status":409,"body":{"error":"Lịch này đã được hủy"}}
+  => KHÁC
+
+Số trường hợp khác nhau: 6/6
